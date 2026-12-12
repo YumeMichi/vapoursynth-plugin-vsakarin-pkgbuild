@@ -52,7 +52,13 @@ for dir in */; do
     fi
 
     # 2. 解析版本信息
-    srcinfo=$(makepkg --printsrcinfo)
+    # 保持仓库中的 .SRCINFO 与当前 PKGBUILD 同步，并使用写入后的内容解析版本信息
+    if ! makepkg --printsrcinfo > .SRCINFO; then
+        echo -e "   ${ICON_ERROR} ${RED}更新 .SRCINFO 失败${NC}"
+        popd > /dev/null
+        continue
+    fi
+    srcinfo=$(<.SRCINFO)
     pkgnames=$(echo "$srcinfo" | grep -E "^\s*pkgname =" | sed 's/.*= //')
     l_pkgver=$(echo "$srcinfo" | grep -E "^\s*pkgver =" | sed 's/.*= //')
     l_pkgrel=$(echo "$srcinfo" | grep -E "^\s*pkgrel =" | sed 's/.*= //')
@@ -95,8 +101,8 @@ for dir in */; do
     # 4. 执行编译与安装
     if [[ "$need_build" = true ]]; then
         echo -e "   ${ICON_PROCESS} ${BOLD}${YELLOW}开始编译并安装新版本...${NC}"
-        # -s 安装依赖, -i 安装包, --noconfirm 不询问, --needed 如果已安装相同版本则跳过
-        if makepkg -si --noconfirm --needed; then
+        # -C 清理旧构建文件, -s 安装依赖, -i 安装包, --noconfirm 不询问, --needed 如果已安装相同版本则跳过
+        if makepkg -C -si --noconfirm --needed; then
             echo -e "   ${ICON_CHECK} ${BOLD}${GREEN}$dir 更新成功！${NC}"
         else
             echo -e "   ${ICON_ERROR} ${BOLD}${RED}$dir 编译或安装失败。${NC}"

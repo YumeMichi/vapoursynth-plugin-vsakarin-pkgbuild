@@ -1,6 +1,6 @@
 pkgbase = vapoursynth-plugin-assrender-yumemichi
 	pkgdesc = Plugin for Vapoursynth: assrender (GIT version)
-	pkgver = libass.0.17.5.1.g06f65a9
+	pkgver = libass.0.17.5.8.gf50bd4f
 	pkgrel = 1
 	url = https://github.com/AmusementClub/assrender.git
 	arch = x86_64

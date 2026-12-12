@@ -2,7 +2,7 @@
 
 _plug=zsmooth
 pkgname=vapoursynth-plugin-${_plug}-yumemichi
-pkgver=r585.187ae30
+pkgver=r588.3a1406a
 pkgrel=1
 pkgdesc="Plugin for VapourSynth: ${_plug} (GIT version)"
 arch=('x86_64')

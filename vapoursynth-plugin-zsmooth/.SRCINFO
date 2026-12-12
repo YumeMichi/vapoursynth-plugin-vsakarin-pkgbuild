@@ -1,6 +1,6 @@
 pkgbase = vapoursynth-plugin-zsmooth-yumemichi
 	pkgdesc = Plugin for VapourSynth: zsmooth (GIT version)
-	pkgver = r585.187ae30
+	pkgver = r588.3a1406a
 	pkgrel = 1
 	url = https://github.com/adworacz/zsmooth
 	arch = x86_64
